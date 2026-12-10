@@ -94,11 +94,10 @@ export default function QuoteCalculator() {
     film: "3m_ceramic",
     windows: "four_doors_and_rear",
     customWindows: {
-      frontDoors: true,
-      rearDoors: true,
-      rearWindshield: true,
+      frontDoors: false,
+      rearDoors: false,
+      rearWindshield: false,
       frontWindshield: false,
-      sunroof: false,
     },
     shades: {
       frontWindows: "15%",
@@ -232,7 +231,7 @@ export default function QuoteCalculator() {
                   <p>16072 Malaga Ln, Huntington Beach, CA 92647, United States</p>
                   <p className="text-accent font-semibold">Strictly By Appointment Only • No Walk-Ins</p>
                   <p className="text-muted-foreground flex items-center gap-1.5 mt-2">
-                    <Mail className="size-3.5" /> Email: octint.us@gmail.com
+                    <Mail className="size-3.5" /> Email: octint.US@Gmail.com
                   </p>
                 </div>
               </div>
@@ -257,8 +256,8 @@ export default function QuoteCalculator() {
               {form.honeypot}
 
               {/* Recipient email configuration */}
-              <input type="hidden" name="recipient_email" value="octint.us@gmail.com" />
-              <input type="hidden" name="to_email" value="octint.us@gmail.com" />
+              <input type="hidden" name="recipient_email" value="octint.US@Gmail.com" />
+              <input type="hidden" name="to_email" value="octint.US@Gmail.com" />
 
               {/* Hidden payload inputs for submission via submitForm */}
               <input type="hidden" name="vehicle_year" value={selection.year} />
@@ -552,7 +551,6 @@ export default function QuoteCalculator() {
                           { id: "rearDoors", label: "Rear Doors" },
                           { id: "rearWindshield", label: "Rear Windshield" },
                           { id: "frontWindshield", label: "Front Windshield" },
-                          { id: "sunroof", label: "Sunroof / Vista Glass" },
                         ].map((cw) => {
                           const checked = Boolean(selection.customWindows?.[cw.id as keyof typeof selection.customWindows]);
                           return (

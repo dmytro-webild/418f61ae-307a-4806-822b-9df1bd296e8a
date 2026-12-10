@@ -10,14 +10,12 @@ export interface QuoteSelection {
     rearDoors?: boolean;
     rearWindshield?: boolean;
     frontWindshield?: boolean;
-    sunroof?: boolean;
   };
   shades: {
     frontWindows?: string;
     rearWindows?: string;
     rearWindshield?: string;
     frontWindshield?: string;
-    sunroof?: string;
     all?: string;
   };
 }
@@ -136,9 +134,6 @@ export function calculateQuote(selection: QuoteSelection): QuoteCalculationResul
   }
   if (cw.frontWindshield) {
     base += actualFilm === '3m_ceramic' ? 175 : 99;
-  }
-  if (cw.sunroof) {
-    base += actualFilm === '3m_ceramic' ? 120 : 75;
   }
 
   if (actualFilm === 'carbon') {
