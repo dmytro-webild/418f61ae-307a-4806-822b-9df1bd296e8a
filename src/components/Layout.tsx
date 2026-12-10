@@ -112,7 +112,7 @@ export default function Layout() {
           socials={[
             {
               icon: "Instagram",
-              href: "https://instagram.com",
+              href: "https://www.instagram.com/octint.us?dmpr=MXQ2anFpb2V4OGludw%3D%3D&utm_source=qr",
               label: "Instagram"
             },
             {
