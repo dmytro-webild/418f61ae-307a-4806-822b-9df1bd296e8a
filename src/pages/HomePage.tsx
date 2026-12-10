@@ -5,6 +5,7 @@ import GalleryHalftoneRail from "@/components/sections/gallery/GalleryHalftoneRa
 import TestimonialHalftoneLead from "@/components/sections/testimonial/TestimonialHalftoneLead";
 import FaqCellRows from "@/components/sections/faq/FaqCellRows";
 import ContactSplitCell from "@/components/sections/contact/ContactSplitCell";
+import QuoteCalculator from "@/components/sections/quote/QuoteCalculator";
 import LoaderFrameDraw from "@/components/loaders/LoaderFrameDraw";
 
 export default function HomePage() {
@@ -18,17 +19,17 @@ export default function HomePage() {
         <HeroDotField
           tag={{
             text: "By appointment only",
-            href: "#contact"
+            href: "#calculator"
           }}
           title="Precision shade. Pure comfort."
           description="Premium automotive window tinting in Huntington Beach. Heat rejection and UV protection."
           primaryButton={{
             text: "Get My Quote",
-            href: "#contact"
+            href: "#calculator"
           }}
           secondaryButton={{
             text: "Book Appointment",
-            href: "#contact"
+            href: "#calculator"
           }}
           introDelay={1}
         />
@@ -43,7 +44,7 @@ export default function HomePage() {
               description: "Deep non-reflective dark finish with 99% UV protection and lasting daily privacy.",
               button: {
                 text: "Get My Quote",
-                href: "#contact"
+                href: "#calculator"
               }
             },
             {
@@ -51,7 +52,7 @@ export default function HomePage() {
               description: "Maximum infrared heat rejection with zero signal interference for peak cabin comfort.",
               button: {
                 text: "Get My Quote",
-                href: "#contact"
+                href: "#calculator"
               }
             },
             {
@@ -59,7 +60,7 @@ export default function HomePage() {
               description: "Custom computer-cut patterns fitted precisely to your vehicle's exact window specifications.",
               button: {
                 text: "Get My Quote",
-                href: "#contact"
+                href: "#calculator"
               }
             },
             {
@@ -67,7 +68,7 @@ export default function HomePage() {
               description: "High heat rejection ceramic film applied overhead to block direct heat and glare.",
               button: {
                 text: "Get My Quote",
-                href: "#contact"
+                href: "#calculator"
               }
             }
           ]}
@@ -93,7 +94,7 @@ export default function HomePage() {
               ],
               button: {
                 text: "Get My Quote",
-                href: "#contact"
+                href: "#calculator"
               }
             },
             {
@@ -109,7 +110,7 @@ export default function HomePage() {
               ],
               button: {
                 text: "Get My Quote",
-                href: "#contact"
+                href: "#calculator"
               }
             },
             {
@@ -125,11 +126,15 @@ export default function HomePage() {
               ],
               button: {
                 text: "Get My Quote",
-                href: "#contact"
+                href: "#calculator"
               }
             }
           ]}
         />
+      </div>
+
+      <div id="calculator" data-webild-section="QuoteCalculator" data-webild-section-id="QuoteCalculator-1" data-section="quote">
+        <QuoteCalculator />
       </div>
 
       <div id="gallery" data-webild-section="GalleryHalftoneRail" data-webild-section-id="GalleryHalftoneRail-1" data-section="gallery" data-scene>
@@ -226,7 +231,7 @@ export default function HomePage() {
             },
             {
               title: "How do I schedule an appointment for my vehicle?",
-              description: "You can request a quote or book an appointment online via our contact section or by emailing octint.us@gmail.com. All service visits require advance confirmation."
+              description: "Use our online Quote Calculator & Booking tool above, or email us at octint.us@gmail.com. All service visits require advance appointment confirmation."
             }
           ]}
         />
@@ -234,9 +239,9 @@ export default function HomePage() {
 
       <div id="contact" data-webild-section="ContactSplitCell" data-webild-section-id="ContactSplitCell-1" data-section="contact">
         <ContactSplitCell
-          title="Request your film quote today."
-          submitText="Get my quote"
-          successText="Thank you. We will confirm your appointment request shortly."
+          title="Questions or custom inquiries?"
+          submitText="Send message"
+          successText="Thank you. We will reply to your inquiry shortly."
           imageSrc="https://img.b2bpic.net/free-photo/young-black-auto-mechanic-manager-discussing-about-car-breakdown-repair-workshop_637285-4241.jpg"
           imageAlt="Young black auto mechanic and manager discussing about car breakdown in repair workshop"
           sendingText="Submitting..."
@@ -245,7 +250,7 @@ export default function HomePage() {
             name: "Full Name",
             email: "Email Address",
             company: "Vehicle Model",
-            message: "Film Preference & Details"
+            message: "Inquiry or Notes"
           }}
         />
       </div>
