@@ -251,7 +251,7 @@ export default function QuoteCalculator() {
               </div>
 
               <p className="text-[length:var(--text-small)] text-muted-foreground">
-                Our technician will review your selections and reply to <span className="text-foreground underline">{customerEmail}</span> / phone to confirm your exact appointment window.
+                Our technician will review your selections and reply to <span className="text-foreground underline">{customerEmail}</span> / {customerPhone ? <span className="text-foreground underline">{customerPhone}</span> : "phone"} to confirm your exact appointment window.
               </p>
 
               <button
@@ -283,6 +283,8 @@ export default function QuoteCalculator() {
               <input type="hidden" name="selected_shades" value={`Front Sides: ${selection.shades.frontWindows || '35%'}, Rear Sides/Back: ${selection.shades.rearWindows || '15%'}${selection.windows === 'complete_vehicle' || selection.windows === 'front_windshield' || selection.customWindows?.frontWindshield ? `, Windshield: ${selection.shades.frontWindshield || '70%'}` : ''}`} />
               <input type="hidden" name="calculated_quote" value={quoteResult.formattedPrice} />
               <input type="hidden" name="quote_is_estimate" value={quoteResult.isEstimateOnly ? "Yes" : "No"} />
+              <input type="hidden" name="customer_phone" value={customerPhone} />
+              <input type="hidden" name="phone" value={customerPhone} />
 
               {/* STEP 1: VEHICLE INFORMATION */}
               {step === 1 && (
@@ -884,8 +886,9 @@ export default function QuoteCalculator() {
                         </label>
                         <input
                           id="cust-phone"
-                          name="customer_phone"
+                          name="phone"
                           type="tel"
+                          autoComplete="tel"
                           placeholder=""
                           value={customerPhone}
                           onChange={(e) => setCustomerPhone(e.target.value)}

@@ -205,6 +205,7 @@ export default function HomePage() {
           labels={{
             name: "Full Name",
             email: "Email Address",
+            phone: "Phone Number",
             company: "Vehicle Model",
             message: "Inquiry or Notes"
           }}

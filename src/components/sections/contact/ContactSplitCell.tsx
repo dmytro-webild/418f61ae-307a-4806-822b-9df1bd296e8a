@@ -11,7 +11,7 @@ const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 type ContactSplitCellProps = {
   title?: string;
   address?: string;
-  labels?: { name?: string; email?: string; company?: string; message?: string };
+  labels?: { name?: string; email?: string; phone?: string; company?: string; message?: string };
   submitText?: string;
   successText?: string;
   sendingText?: string;
@@ -38,9 +38,10 @@ const ContactSplitCell = ({
   const form = useSiteForm();
 
   const fields = [
-    { id: "name", label: labels?.name ?? "Name", type: "text", auto: "name" },
-    { id: "email", label: labels?.email ?? "Email", type: "email", auto: "email" },
-    { id: "company", label: labels?.company ?? "Company", type: "text", auto: "organization" },
+    { id: "name", label: labels?.name ?? "Name", type: "text", auto: "name", required: true },
+    { id: "email", label: labels?.email ?? "Email", type: "email", auto: "email", required: true },
+    { id: "phone", label: labels?.phone ?? "Phone Number", type: "tel", auto: "tel", required: true },
+    { id: "company", label: labels?.company ?? "Company", type: "text", auto: "organization", required: false },
   ];
 
   return (
@@ -64,13 +65,20 @@ const ContactSplitCell = ({
                 {form.honeypot}
                 <input type="hidden" name="recipient_email" value="octint.US@Gmail.com" />
                 <input type="hidden" name="to_email" value="octint.US@Gmail.com" />
-                <div className="grid grid-cols-1 gap-[1rem] xl:grid-cols-2">
-                  {fields.map((field, index) => (
-                    <div key={field.id} className={cn("flex flex-col gap-[0.5rem]", index === 2 && "xl:col-span-2")}>
+                <div className="grid grid-cols-1 gap-[1rem] sm:grid-cols-2">
+                  {fields.map((field) => (
+                    <div key={field.id} className="flex flex-col gap-[0.5rem]">
                       <label htmlFor={`contact-${field.id}`} className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
-                        {field.label}
+                        {field.label} {field.required ? "*" : ""}
                       </label>
-                      <input id={`contact-${field.id}`} name={field.id} type={field.type} autoComplete={field.auto} required={field.id !== "company"} className="w-full rounded-[var(--radius)] border border-transparent bg-secondary px-[0.875rem] py-[0.75rem] text-[length:var(--text-body)] text-secondary-foreground outline-none transition-colors duration-300 focus:border-dashed focus:border-foreground/50" />
+                      <input
+                        id={`contact-${field.id}`}
+                        name={field.id}
+                        type={field.type}
+                        autoComplete={field.auto}
+                        required={field.required}
+                        className="w-full rounded-[var(--radius)] border border-transparent bg-secondary px-[0.875rem] py-[0.75rem] text-[length:var(--text-body)] text-secondary-foreground outline-none transition-colors duration-300 focus:border-dashed focus:border-foreground/50"
+                      />
                     </div>
                   ))}
                 </div>
