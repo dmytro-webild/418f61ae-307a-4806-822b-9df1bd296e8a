@@ -71,14 +71,29 @@ const WINDOW_PACKAGES = [
   { id: "custom", label: "Custom window selection", desc: "Select specific individual windows for your vehicle" },
 ] as const;
 
-const SHADE_OPTIONS = [
+const FRONT_SHADE_OPTIONS = [
   { value: "5%", name: "5% (Limo)", desc: "Maximum privacy & heavy dark shade" },
   { value: "15%", name: "15% (Dark)", desc: "Deep dark appearance, clean privacy" },
   { value: "20%", name: "20% (Medium)", desc: "Balanced dark shade, sleek automotive look" },
   { value: "35%", name: "35% (Moderate)", desc: "Moderate shade, clear interior visibility" },
   { value: "50%", name: "50% (Light)", desc: "Subtle dark shade, high transparency" },
   { value: "70%", name: "70% (CA Legal Front)", desc: "Subtle legal front side glass shade" },
-  { value: "80%", name: "80% (Clear IR)", desc: "Nearly invisible, max heat rejection for windshields" },
+];
+
+const REAR_SHADE_OPTIONS = [
+  { value: "5%", name: "5% (Limo)", desc: "Maximum privacy & heavy dark shade" },
+  { value: "15%", name: "15% (Dark)", desc: "Deep dark appearance, clean privacy" },
+  { value: "20%", name: "20% (Medium)", desc: "Balanced dark shade, sleek automotive look" },
+  { value: "35%", name: "35% (Moderate)", desc: "Moderate shade, clear interior visibility" },
+  { value: "50%", name: "50% (Light)", desc: "Subtle dark shade, high transparency" },
+  { value: "70%", name: "70% (Light Tint)", desc: "Subtle dark shade, high transparency" },
+];
+
+const WINDSHIELD_SHADE_OPTIONS = [
+  { value: "70%", name: "70% (Subtle / CA Legal)", desc: "High clarity, supreme heat rejection" },
+  { value: "80%", name: "80% (Clear IR)", desc: "Virtually invisible ceramic heat shield" },
+  { value: "50%", name: "50% (Light)", desc: "Light custom windshield shade" },
+  { value: "35%", name: "35% (Moderate)", desc: "Moderate windshield shade" },
 ];
 
 export default function QuoteCalculator() {
@@ -100,11 +115,10 @@ export default function QuoteCalculator() {
       frontWindshield: false,
     },
     shades: {
-      frontWindows: "15%",
+      frontWindows: "35%",
       rearWindows: "15%",
       rearWindshield: "15%",
       frontWindshield: "70%",
-      all: "15%",
     },
   });
 
@@ -266,7 +280,7 @@ export default function QuoteCalculator() {
               <input type="hidden" name="vehicle_body_style" value={selection.bodyStyle} />
               <input type="hidden" name="selected_film" value={getFilmLabel(selection.film)} />
               <input type="hidden" name="selected_windows" value={getWindowLabel(selection.windows)} />
-              <input type="hidden" name="selected_shades" value={`Front: ${selection.shades.frontWindows || selection.shades.all || '15%'}, Rear: ${selection.shades.rearWindows || selection.shades.all || '15%'}, Windshield: ${selection.shades.frontWindshield || '70%'}`} />
+              <input type="hidden" name="selected_shades" value={`Front Sides: ${selection.shades.frontWindows || '35%'}, Rear Sides/Back: ${selection.shades.rearWindows || '15%'}${selection.windows === 'complete_vehicle' || selection.windows === 'front_windshield' || selection.customWindows?.frontWindshield ? `, Windshield: ${selection.shades.frontWindshield || '70%'}` : ''}`} />
               <input type="hidden" name="calculated_quote" value={quoteResult.formattedPrice} />
               <input type="hidden" name="quote_is_estimate" value={quoteResult.isEstimateOnly ? "Yes" : "No"} />
 
@@ -597,29 +611,77 @@ export default function QuoteCalculator() {
                       <Sparkles className="size-5 text-accent" /> Step 4: Select Tint Shade
                     </h3>
                     <p className="text-[length:var(--text-small)] text-muted-foreground mt-1">
-                      Choose your preferred darkness percentages. You can always refine your shade selection in-person with our film swatches.
+                      Choose your preferred darkness percentages for your front and rear windows. You can always refine your shade selection in-person with our film swatches.
                     </p>
                   </div>
 
-                  <div className="space-y-4">
-                    <div className="flex flex-col gap-2">
-                      <label htmlFor="shade-main" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
-                        Side & Rear Windows Shade *
-                      </label>
+                  <div className="space-y-6">
+                    {/* Front Side Windows Shade Selection */}
+                    <div className="flex flex-col gap-2.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <label className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-accent font-semibold flex items-center gap-2">
+                          Front Side Windows Tint Shade *
+                        </label>
+                        <span className="font-mono text-[11px] text-muted-foreground italic">
+                          Popular: 35% or 70% (CA Legal)
+                        </span>
+                      </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-[0.5rem]">
-                        {SHADE_OPTIONS.filter(s => s.value !== "70%" && s.value !== "80%").map((shade) => {
-                          const isSelected = selection.shades.all === shade.value || selection.shades.frontWindows === shade.value;
+                        {FRONT_SHADE_OPTIONS.map((shade) => {
+                          const isSelected = (selection.shades.frontWindows || "35%") === shade.value;
                           return (
                             <button
-                              key={shade.value}
+                              key={`front-${shade.value}`}
                               type="button"
                               onClick={() => {
                                 setSelection({
                                   ...selection,
                                   shades: {
                                     ...selection.shades,
-                                    all: shade.value,
                                     frontWindows: shade.value,
+                                  },
+                                });
+                              }}
+                              className={cn(
+                                "kit-card flex flex-col items-start p-[0.875rem] border text-left transition-all duration-200 cursor-pointer",
+                                isSelected
+                                  ? "border-dashed border-accent bg-accent/10 text-foreground"
+                                  : "border-dashed border-border bg-card hover:border-foreground/40 text-muted-foreground hover:text-foreground"
+                              )}
+                            >
+                              <div className="flex items-center justify-between w-full">
+                                <span className="font-bold text-[length:var(--text-small)] text-foreground">{shade.name}</span>
+                                {isSelected && <Check className="size-3.5 text-accent shrink-0" />}
+                              </div>
+                              <span className="text-[11px] text-muted-foreground mt-0.5">{shade.desc}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Rear Side & Rear Windows Shade Selection */}
+                    <div className="flex flex-col gap-2.5 pt-4 border-t border-dashed border-border">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <label className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-accent font-semibold flex items-center gap-2">
+                          Rear Side & Rear Windows Tint Shade *
+                        </label>
+                        <span className="font-mono text-[11px] text-muted-foreground italic">
+                          Popular: 5% (Limo) or 15% (Dark)
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-[0.5rem]">
+                        {REAR_SHADE_OPTIONS.map((shade) => {
+                          const isSelected = (selection.shades.rearWindows || "15%") === shade.value;
+                          return (
+                            <button
+                              key={`rear-${shade.value}`}
+                              type="button"
+                              onClick={() => {
+                                setSelection({
+                                  ...selection,
+                                  shades: {
+                                    ...selection.shades,
                                     rearWindows: shade.value,
                                     rearWindshield: shade.value,
                                   },
@@ -632,7 +694,10 @@ export default function QuoteCalculator() {
                                   : "border-dashed border-border bg-card hover:border-foreground/40 text-muted-foreground hover:text-foreground"
                               )}
                             >
-                              <span className="font-bold text-[length:var(--text-small)] text-foreground">{shade.name}</span>
+                              <div className="flex items-center justify-between w-full">
+                                <span className="font-bold text-[length:var(--text-small)] text-foreground">{shade.name}</span>
+                                {isSelected && <Check className="size-3.5 text-accent shrink-0" />}
+                              </div>
                               <span className="text-[11px] text-muted-foreground mt-0.5">{shade.desc}</span>
                             </button>
                           );
@@ -640,22 +705,23 @@ export default function QuoteCalculator() {
                       </div>
                     </div>
 
+                    {/* Front Windshield Shade Preference if applicable */}
                     {(selection.windows === "complete_vehicle" || selection.windows === "front_windshield" || selection.customWindows?.frontWindshield) && (
-                      <div className="flex flex-col gap-2 pt-3 border-t border-dashed border-border">
-                        <label htmlFor="shade-windshield" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-accent">
-                          Front Windshield Shade Preference
-                        </label>
+                      <div className="flex flex-col gap-2.5 pt-4 border-t border-dashed border-border">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <label htmlFor="shade-windshield" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-accent font-semibold">
+                            Front Windshield Tint Shade *
+                          </label>
+                          <span className="font-mono text-[11px] text-muted-foreground italic">
+                            Popular: 70% or 80% Clear IR
+                          </span>
+                        </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-[0.5rem]">
-                          {[
-                            { value: "70%", name: "70% (Subtle / CA Legal)", desc: "High clarity, supreme heat rejection" },
-                            { value: "80%", name: "80% (Clear IR)", desc: "Virtually invisible ceramic heat shield" },
-                            { value: "50%", name: "50% (Light)", desc: "Light custom windshield shade" },
-                            { value: "35%", name: "35% (Moderate)", desc: "Moderate windshield shade" },
-                          ].map((shade) => {
-                            const isSelected = selection.shades.frontWindshield === shade.value;
+                          {WINDSHIELD_SHADE_OPTIONS.map((shade) => {
+                            const isSelected = (selection.shades.frontWindshield || "70%") === shade.value;
                             return (
                               <button
-                                key={shade.value}
+                                key={`windshield-${shade.value}`}
                                 type="button"
                                 onClick={() => {
                                   setSelection({
@@ -673,7 +739,10 @@ export default function QuoteCalculator() {
                                     : "border-dashed border-border bg-card hover:border-foreground/40 text-muted-foreground hover:text-foreground"
                                 )}
                               >
-                                <span className="font-bold text-[length:var(--text-small)] text-foreground">{shade.name}</span>
+                                <div className="flex items-center justify-between w-full">
+                                  <span className="font-bold text-[length:var(--text-small)] text-foreground">{shade.name}</span>
+                                  {isSelected && <Check className="size-3.5 text-accent shrink-0" />}
+                                </div>
                                 <span className="text-[11px] text-muted-foreground mt-0.5">{shade.desc}</span>
                               </button>
                             );
@@ -726,7 +795,10 @@ export default function QuoteCalculator() {
                         <span className="font-semibold text-foreground">Glass Package:</span> {getWindowLabel(selection.windows)}
                       </div>
                       <div>
-                        <span className="font-semibold text-foreground">Selected Shade:</span> {selection.shades.all || selection.shades.frontWindows || "15%"} (Side/Rear)
+                        <span className="font-semibold text-foreground">Selected Shades:</span> Front Sides: {selection.shades.frontWindows || "35%"}, Rear Sides/Back: {selection.shades.rearWindows || "15%"}
+                        {(selection.windows === "complete_vehicle" || selection.windows === "front_windshield" || selection.customWindows?.frontWindshield) && (
+                          <>, Windshield: {selection.shades.frontWindshield || "70%"}</>
+                        )}
                       </div>
                     </div>
                   </div>
