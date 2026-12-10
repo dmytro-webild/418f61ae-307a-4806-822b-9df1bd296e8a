@@ -51,8 +51,8 @@ export default function HomePage() {
             {
               title: "3M Ceramic IR Tint",
               description: "Maximum infrared heat rejection with zero signal interference for peak cabin comfort.",
-              imageSrc: "https://img.b2bpic.net/free-photo/female-mechanic-giving-car-key-her-customer-auto-repair-shop_637285-7750.jpg?_wi=1",
-              imageAlt: "2027 BMW M3 Competition",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MxFxtMPrqDoBO1OXfLRenFTqsF/uploaded-1796898129372-so04i94g.jpg",
+              imageAlt: "3M Ceramic IR window tint on blue sports car",
               button: {
                 text: "Get My Quote",
                 href: "#calculator"
@@ -131,9 +131,9 @@ export default function HomePage() {
           description="Completed window film installations for luxury and performance vehicles."
           items={[
             {
-              title: "3M Ceramic IR 2027 M3 Competition",
-              imageSrc: "https://img.b2bpic.net/free-photo/female-mechanic-giving-car-key-her-customer-auto-repair-shop_637285-7750.jpg?_wi=2",
-              imageAlt: "2027 BMW M3 Competition"
+              title: "3M Ceramic IR Tint",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MxFxtMPrqDoBO1OXfLRenFTqsF/uploaded-1796898129372-so04i94g.jpg",
+              imageAlt: "3M Ceramic IR window tint on blue sports car"
             },
             {
               title: "Full Carbon Tint SUV",
