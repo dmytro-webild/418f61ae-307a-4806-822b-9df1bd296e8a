@@ -1,0 +1,123 @@
+import { Outlet } from "react-router-dom";
+import NavbarSplitLinks from "@/components/navbars/NavbarSplitLinks";
+import FooterDashedColumns from "@/components/sections/footer/FooterDashedColumns";
+
+export default function Layout() {
+  return (
+    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-particles="auto" data-button="default" data-card="filled" data-pattern="none">
+      <header data-webild-section="Header">
+        <NavbarSplitLinks
+          brand="OC Tint"
+          navItems={[
+            {
+              name: "Window Films",
+              href: "#services"
+            },
+            {
+              name: "Gallery",
+              href: "#gallery"
+            },
+            {
+              name: "FAQ",
+              href: "#faq"
+            },
+            {
+              name: "Location",
+              href: "#contact"
+            }
+          ]}
+          secondaryButton={{
+            text: "Get My Quote",
+            href: "#contact"
+          }}
+          primaryButton={{
+            text: "Book Appointment",
+            href: "#contact"
+          }}
+        />
+      </header>
+      <main className="flex-grow" data-particles="auto" data-button="default" data-card="filled" data-pattern="none">
+        <Outlet />
+      </main>
+      <footer data-webild-section="Footer" data-section="footer">
+        <FooterDashedColumns
+          brand="OC Tint"
+          columns={[
+            {
+              title: "Studio Location",
+              links: [
+                {
+                  text: "16072 Malaga Ln",
+                  href: "#contact",
+                  note: "Huntington Beach"
+                },
+                {
+                  text: "Schedule Status",
+                  href: "#contact",
+                  note: "By Appointment Only"
+                },
+                {
+                  text: "Direct Email",
+                  href: "mailto:octint.us@gmail.com"
+                }
+              ]
+            },
+            {
+              title: "Services",
+              links: [
+                {
+                  text: "Carbon & Ceramic Films",
+                  href: "#services"
+                },
+                {
+                  text: "Installation Gallery",
+                  href: "#gallery"
+                },
+                {
+                  text: "Tint FAQs",
+                  href: "#faq"
+                }
+              ]
+            },
+            {
+              title: "Information",
+              links: [
+                {
+                  text: "California Tint Laws",
+                  href: "#faq"
+                },
+                {
+                  text: "Get My Quote",
+                  href: "mailto:octint.us@gmail.com"
+                },
+                {
+                  text: "Privacy Policy",
+                  href: "#"
+                }
+              ]
+            }
+          ]}
+          copyright="Copyright © 2026 OC Tint."
+          rights="All rights reserved. Professional automotive window tinting in Huntington Beach, CA."
+          socials={[
+            {
+              icon: "Instagram",
+              href: "https://instagram.com",
+              label: "Instagram"
+            },
+            {
+              icon: "Mail",
+              href: "mailto:octint.us@gmail.com",
+              label: "Email"
+            },
+            {
+              icon: "MapPin",
+              href: "#contact",
+              label: "Studio Location"
+            }
+          ]}
+        />
+      </footer>
+    </div>
+  );
+}
