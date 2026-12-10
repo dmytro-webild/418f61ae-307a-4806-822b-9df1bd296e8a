@@ -228,7 +228,7 @@ export default function QuoteCalculator() {
                 </h4>
                 <div className="space-y-1 text-[length:var(--text-small)] text-foreground">
                   <p className="font-bold text-[length:var(--text-body)]">OC Tint</p>
-                  <p>16072 Malaga Ln, Huntington Beach, CA 92647, United States</p>
+                  <p>Huntington Beach, CA</p>
                   <p className="text-accent font-semibold">Strictly By Appointment Only • No Walk-Ins</p>
                   <p className="text-muted-foreground flex items-center gap-1.5 mt-2">
                     <Mail className="size-3.5" /> Email: octint.US@Gmail.com
@@ -833,7 +833,7 @@ export default function QuoteCalculator() {
                   <div className="kit-card border border-dashed border-border p-4 flex flex-wrap items-center justify-between gap-2 text-[length:var(--text-small)] text-muted-foreground">
                     <div className="flex items-center gap-2">
                       <MapPin className="size-4 text-accent shrink-0" />
-                      <span>16072 Malaga Ln, Huntington Beach, CA 92647</span>
+                      <span>Huntington Beach, CA</span>
                     </div>
                     <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-accent font-semibold">
                       By Appointment Only • No Walk-Ins

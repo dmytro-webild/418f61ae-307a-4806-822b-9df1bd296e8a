@@ -53,9 +53,8 @@ export default function Layout() {
               title: "Studio Location",
               links: [
                 {
-                  text: "16072 Malaga Ln",
-                  href: "#contact",
-                  note: "Huntington Beach, CA"
+                  text: "Huntington Beach, CA",
+                  href: "#contact"
                 },
                 {
                   text: "Schedule Status",
