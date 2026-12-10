@@ -4,11 +4,13 @@ import HalftonePhoto from "@/components/kit/HalftonePhoto";
 import BlurReveal from "@/components/kit/BlurReveal";
 import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
 import { useSiteForm } from "@/components/kit/submitForm";
+import { MapPin } from "lucide-react";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type ContactSplitCellProps = {
   title?: string;
+  address?: string;
   labels?: { name?: string; email?: string; company?: string; message?: string };
   submitText?: string;
   successText?: string;
@@ -22,6 +24,7 @@ type ContactSplitCellProps = {
 
 const ContactSplitCell = ({
   title = "Talk to an edge engineer.",
+  address = "Huntington Beach, CA",
   labels,
   submitText = "Send message",
   successText = "Thanks. An engineer in Amsterdam will reply within one working day.",
@@ -46,6 +49,12 @@ const ContactSplitCell = ({
         <div className="grid grid-cols-1 border-l border-t border-dashed border-border lg:grid-cols-2">
           <div className="kit-card border-b border-r border-dashed border-border p-[clamp(1.5rem,3vw,2.5rem)]">
             {title && <TerminalTitleSweep text={title} tag="h2" className="max-w-[14em] text-balance text-[length:var(--text-h1)] [overflow-wrap:anywhere]" />}
+            {address && (
+              <p className="mt-[0.75rem] flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-accent">
+                <MapPin className="size-4 shrink-0" />
+                <span>{address}</span>
+              </p>
+            )}
             {form.sent ? (
               <p role="status" className="mt-[clamp(1.5rem,3vw,3rem)] max-w-[28em] text-pretty text-[length:var(--text-body-lg)] leading-[1.45] text-muted-foreground">
                 {successText}

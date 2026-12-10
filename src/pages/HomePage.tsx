@@ -170,7 +170,7 @@ export default function HomePage() {
           items={[
             {
               title: "Where are window tinting installations performed?",
-              description: "All installations are performed at our dust-controlled Huntington Beach shop located at 16072 Malaga Ln to guarantee clean, flawless, bubble-free results."
+              description: "All installations are performed at our dust-controlled studio located in Huntington Beach, CA to guarantee clean, flawless, bubble-free results."
             },
             {
               title: "Can I walk in for a quote or tint installation?",
@@ -195,6 +195,7 @@ export default function HomePage() {
       <div id="contact" data-webild-section="ContactSplitCell" data-webild-section-id="ContactSplitCell-1" data-section="contact">
         <ContactSplitCell
           title="Questions or custom inquiries?"
+          address="Huntington Beach, CA"
           submitText="Send message"
           successText="Thank you. We will reply to your inquiry shortly."
           imageSrc="https://img.b2bpic.net/free-photo/young-black-auto-mechanic-manager-discussing-about-car-breakdown-repair-workshop_637285-4241.jpg"
