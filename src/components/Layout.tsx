@@ -10,8 +10,12 @@ export default function Layout() {
           brand="OC Tint"
           navItems={[
             {
-              name: "Window Films",
+              name: "Services",
               href: "#services"
+            },
+            {
+              name: "Quote Calculator",
+              href: "#calculator"
             },
             {
               name: "Gallery",
@@ -28,11 +32,11 @@ export default function Layout() {
           ]}
           secondaryButton={{
             text: "Get My Quote",
-            href: "#contact"
+            href: "#calculator"
           }}
           primaryButton={{
             text: "Book Appointment",
-            href: "#contact"
+            href: "#calculator"
           }}
         />
       </header>
@@ -49,11 +53,11 @@ export default function Layout() {
                 {
                   text: "16072 Malaga Ln",
                   href: "#contact",
-                  note: "Huntington Beach"
+                  note: "Huntington Beach, CA"
                 },
                 {
                   text: "Schedule Status",
-                  href: "#contact",
+                  href: "#calculator",
                   note: "By Appointment Only"
                 },
                 {
@@ -63,8 +67,12 @@ export default function Layout() {
               ]
             },
             {
-              title: "Services",
+              title: "Services & Booking",
               links: [
+                {
+                  text: "Instant Quote Calculator",
+                  href: "#calculator"
+                },
                 {
                   text: "Carbon & Ceramic Films",
                   href: "#services"
@@ -88,7 +96,7 @@ export default function Layout() {
                 },
                 {
                   text: "Get My Quote",
-                  href: "mailto:octint.us@gmail.com"
+                  href: "#calculator"
                 },
                 {
                   text: "Privacy Policy",

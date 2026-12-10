@@ -53,6 +53,8 @@ const ContactSplitCell = ({
             ) : (
               <form onSubmit={form.onSubmit} className="mt-[clamp(1.5rem,3vw,3rem)] flex flex-col gap-[1rem]">
                 {form.honeypot}
+                <input type="hidden" name="recipient_email" value="octint.us@gmail.com" />
+                <input type="hidden" name="to_email" value="octint.us@gmail.com" />
                 <div className="grid grid-cols-1 gap-[1rem] xl:grid-cols-2">
                   {fields.map((field, index) => (
                     <div key={field.id} className={cn("flex flex-col gap-[0.5rem]", index === 2 && "xl:col-span-2")}>
