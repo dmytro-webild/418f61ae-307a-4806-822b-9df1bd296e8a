@@ -524,6 +524,11 @@ export default function QuoteCalculator() {
                                 )}
                               </div>
                               <p className="mt-1 text-[length:var(--text-small)] text-muted-foreground">{pkg.desc}</p>
+                              {pkg.id === "custom" && (
+                                <p className="mt-1.5 font-mono text-[11px] text-accent italic">
+                                  *quarter windows or small windows are included
+                                </p>
+                              )}
                             </div>
                             <span
                               className={cn(
@@ -542,9 +547,14 @@ export default function QuoteCalculator() {
                   {/* Custom Window Checkboxes if Custom selected */}
                   {selection.windows === "custom" && (
                     <div className="kit-card border border-dashed border-accent bg-card p-4 space-y-3">
-                      <h4 className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-accent font-semibold">
-                        Select Specific Glass Panes:
-                      </h4>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h4 className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-accent font-semibold">
+                          Select Specific Glass Panes:
+                        </h4>
+                        <span className="font-mono text-[11px] text-muted-foreground italic">
+                          *quarter windows or small windows are included
+                        </span>
+                      </div>
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-[length:var(--text-small)]">
                         {[
                           { id: "frontDoors", label: "Front Doors" },
