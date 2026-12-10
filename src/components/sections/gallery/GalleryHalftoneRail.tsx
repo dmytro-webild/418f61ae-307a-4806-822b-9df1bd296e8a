@@ -28,7 +28,7 @@ const defaults: GalleryItem[] = [
   { title: "Fibre route along the A10", imageSrc: px(10622743), imageAlt: "Light trails under a dusk sky" },
   { title: "Deploy review, 02:00", imageSrc: px(5926389), imageAlt: "Code on a laptop in a dark room" },
   { title: "Port of Amsterdam node", imageSrc: px(4940277), imageAlt: "Harbour cranes at twilight" },
-  { title: "Edge console build", imageSrc: px(1181406), imageAlt: "Engineer working on a laptop" },
+  { title: "Console build", imageSrc: px(1181406), imageAlt: "Engineer working on a laptop" },
 ];
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
