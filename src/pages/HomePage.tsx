@@ -141,7 +141,7 @@ export default function HomePage() {
               imageAlt: "Carbon Window Tint on orange sports car"
             },
             {
-              title: "Edge-to-Edge Coupe Finish",
+              title: "Precision Coupe Finish",
               imageSrc: "https://img.b2bpic.net/free-photo/bike-shop-with-shop-assistant_23-2148138793.jpg",
               imageAlt: "Bike shop with shop assistant"
             },
@@ -156,7 +156,7 @@ export default function HomePage() {
               imageAlt: "Man working car detailing and coating car"
             },
             {
-              title: "Micro-Edge Seamless Fit",
+              title: "Precision Seamless Fit",
               imageSrc: "https://img.b2bpic.net/free-photo/close-up-car-care-process_23-2149193145.jpg",
               imageAlt: "Close up on car care process"
             }
