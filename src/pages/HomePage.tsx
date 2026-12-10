@@ -51,7 +51,7 @@ export default function HomePage() {
             {
               title: "3M Ceramic IR Tint",
               description: "Maximum infrared heat rejection with zero signal interference for peak cabin comfort.",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3MxFxtMPrqDoBO1OXfLRenFTqsF/uploaded-1796898129372-so04i94g.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MxFxtMPrqDoBO1OXfLRenFTqsF/uploaded-1796898129372-so04i94g.jpg?_wi=1",
               imageAlt: "3M Ceramic IR window tint on blue sports car",
               button: {
                 text: "Get My Quote",
@@ -132,7 +132,7 @@ export default function HomePage() {
           items={[
             {
               title: "3M Ceramic IR Tint",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3MxFxtMPrqDoBO1OXfLRenFTqsF/uploaded-1796898129372-so04i94g.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MxFxtMPrqDoBO1OXfLRenFTqsF/uploaded-1796898129372-so04i94g.jpg?_wi=2",
               imageAlt: "3M Ceramic IR window tint on blue sports car"
             },
             {
