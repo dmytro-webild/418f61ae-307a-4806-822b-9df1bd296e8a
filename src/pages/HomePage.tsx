@@ -41,8 +41,8 @@ export default function HomePage() {
             {
               title: "Carbon Window Tint",
               description: "Deep non-reflective dark finish with 99% UV protection and lasting daily privacy.",
-              imageSrc: "https://img.b2bpic.net/free-photo/steering-wheel-car-with-brown-interior_181624-6097.jpg",
-              imageAlt: "Steering wheel of a car with brown interior",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MxFxtMPrqDoBO1OXfLRenFTqsF/uploaded-1796898274538-pu8lr31k.jpg",
+              imageAlt: "Carbon Window Tint on orange sports car",
               button: {
                 text: "Get My Quote",
                 href: "#calculator"
@@ -136,9 +136,9 @@ export default function HomePage() {
               imageAlt: "3M Ceramic IR window tint on blue sports car"
             },
             {
-              title: "Full Carbon Tint SUV",
-              imageSrc: "https://img.b2bpic.net/free-photo/close-up-car-care-process_23-2149193142.jpg",
-              imageAlt: "Close up on car care process"
+              title: "Full Carbon Tint Finish",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MxFxtMPrqDoBO1OXfLRenFTqsF/uploaded-1796898274538-pu8lr31k.jpg?_wi=2",
+              imageAlt: "Carbon Window Tint on orange sports car"
             },
             {
               title: "Edge-to-Edge Coupe Finish",
