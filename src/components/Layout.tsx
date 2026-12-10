@@ -8,6 +8,7 @@ export default function Layout() {
       <header data-webild-section="Header">
         <NavbarSplitLinks
           brand="OC Tint"
+          logoSrc="https://storage.googleapis.com/webild/users/user_3MxFxtMPrqDoBO1OXfLRenFTqsF/uploaded-1796897700266-h021bsbd.png"
           navItems={[
             {
               name: "Services",
@@ -46,6 +47,7 @@ export default function Layout() {
       <footer data-webild-section="Footer" data-section="footer">
         <FooterDashedColumns
           brand="OC Tint"
+          logoSrc="https://storage.googleapis.com/webild/users/user_3MxFxtMPrqDoBO1OXfLRenFTqsF/uploaded-1796897700266-h021bsbd.png"
           columns={[
             {
               title: "Studio Location",
@@ -62,7 +64,7 @@ export default function Layout() {
                 },
                 {
                   text: "Direct Email",
-                  href: "mailto:octint.us@gmail.com"
+                  href: "mailto:octint.US@Gmail.com"
                 }
               ]
             },
@@ -115,7 +117,7 @@ export default function Layout() {
             },
             {
               icon: "Mail",
-              href: "mailto:octint.us@gmail.com",
+              href: "mailto:octint.US@Gmail.com",
               label: "Email"
             },
             {

@@ -2,7 +2,6 @@ import HeroDotField from "@/components/sections/hero/HeroDotField";
 import ServicesDotCells from "@/components/sections/features/ServicesDotCells";
 import PricingTiltColumns from "@/components/sections/pricing/PricingTiltColumns";
 import GalleryHalftoneRail from "@/components/sections/gallery/GalleryHalftoneRail";
-import TestimonialHalftoneLead from "@/components/sections/testimonial/TestimonialHalftoneLead";
 import FaqCellRows from "@/components/sections/faq/FaqCellRows";
 import ContactSplitCell from "@/components/sections/contact/ContactSplitCell";
 import QuoteCalculator from "@/components/sections/quote/QuoteCalculator";
@@ -21,7 +20,7 @@ export default function HomePage() {
             text: "By appointment only",
             href: "#calculator"
           }}
-          title="Precision shade. Pure comfort."
+          title="Premium shade. Pure comfort."
           description="Premium automotive window tinting in Huntington Beach. Heat rejection and UV protection."
           primaryButton={{
             text: "Get My Quote",
@@ -42,6 +41,8 @@ export default function HomePage() {
             {
               title: "Carbon Window Tint",
               description: "Deep non-reflective dark finish with 99% UV protection and lasting daily privacy.",
+              imageSrc: "photo://luxury vehicle tinted windows",
+              imageAlt: "Carbon window tint on luxury vehicle",
               button: {
                 text: "Get My Quote",
                 href: "#calculator"
@@ -50,22 +51,8 @@ export default function HomePage() {
             {
               title: "3M Ceramic IR Tint",
               description: "Maximum infrared heat rejection with zero signal interference for peak cabin comfort.",
-              button: {
-                text: "Get My Quote",
-                href: "#calculator"
-              }
-            },
-            {
-              title: "Precision Film Cut",
-              description: "Custom computer-cut patterns fitted precisely to your vehicle's exact window specifications.",
-              button: {
-                text: "Get My Quote",
-                href: "#calculator"
-              }
-            },
-            {
-              title: "Sunroof Tinting",
-              description: "High heat rejection ceramic film applied overhead to block direct heat and glare.",
+              imageSrc: "photo://2027 BMW M3 Competition",
+              imageAlt: "2027 BMW M3 Competition with 3M Ceramic IR window tint",
               button: {
                 text: "Get My Quote",
                 href: "#calculator"
@@ -122,7 +109,7 @@ export default function HomePage() {
                 "Side glass and rear window",
                 "99% UV protection",
                 "By appointment only",
-                "Precision cut fit"
+                "Custom computer-cut fit"
               ],
               button: {
                 text: "Get My Quote",
@@ -140,13 +127,13 @@ export default function HomePage() {
       <div id="gallery" data-webild-section="GalleryHalftoneRail" data-webild-section-id="GalleryHalftoneRail-1" data-section="gallery" data-scene>
         <GalleryHalftoneRail
           label="Installation Gallery"
-          title="Precision tinting showcase"
+          title="Automotive tinting showcase"
           description="Completed window film installations for luxury and performance vehicles."
           items={[
             {
-              title: "3M Ceramic IR Sedan",
-              imageSrc: "https://img.b2bpic.net/free-photo/female-mechanic-giving-car-key-her-customer-auto-repair-shop_637285-7750.jpg",
-              imageAlt: "Female mechanic giving car key to her customer in auto repair shop"
+              title: "3M Ceramic IR 2027 M3 Competition",
+              imageSrc: "photo://2027 BMW M3 Competition",
+              imageAlt: "2027 BMW M3 Competition with 3M Ceramic IR window tint"
             },
             {
               title: "Full Carbon Tint SUV",
@@ -177,49 +164,17 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="testimonial" data-webild-section="TestimonialHalftoneLead" data-webild-section-id="TestimonialHalftoneLead-1" data-section="testimonial">
-        <TestimonialHalftoneLead
-          title="Delivering heat relief and modern privacy."
-          items={[
-            {
-              quote: "The 3M Ceramic IR tint completely changed my sunny coastal drives. Heat is gone.",
-              name: "Holly Fletcher",
-              role: "Tesla Model Y Owner",
-              imageSrc: "https://img.b2bpic.net/free-photo/woman-traveling-with-her-car_23-2149076721.jpg"
-            },
-            {
-              quote: "Flawless installation on my rear and side windows. The cabin stays noticeably cooler even on warm afternoons in Huntington Beach.",
-              name: "Nathan Bennett",
-              role: "Porsche Macan Owner",
-              imageSrc: "https://img.b2bpic.net/free-photo/stylish-bearded-male-eyeglasses-with-tattoo-his-arm-using-portable-tablet-pc-back-seat-car_613910-12276.jpg"
-            },
-            {
-              quote: "Outstanding heat rejection without interfering with my phone or navigation signals. The clean dark finish looks incredible.",
-              name: "Hannah Barnes",
-              role: "BMW M3 Driver",
-              imageSrc: "https://img.b2bpic.net/free-photo/horizontal-shot-beautiful-young-caucasian-female-posing-front-seat-car-field_181624-38613.jpg"
-            },
-            {
-              quote: "Booking by appointment made the process effortless. Precision film alignment and zero bubbles on every glass pane.",
-              name: "Callum Ramirez",
-              role: "Audi e-tron Owner",
-              imageSrc: "https://img.b2bpic.net/free-photo/rainy-road-trip-smiling-girl-car-highway-travel-interior_169016-67938.jpg"
-            }
-          ]}
-        />
-      </div>
-
       <div id="faq" data-webild-section="FaqCellRows" data-webild-section-id="FaqCellRows-1" data-section="faq">
         <FaqCellRows
           title="Before you book."
           items={[
             {
-              title: "Are you a mobile window tinting service?",
-              description: "No. All installations are performed at our dust-controlled Huntington Beach shop located at 16072 Malaga Ln to guarantee clean, flawless, bubble-free results."
+              title: "Where are window tinting installations performed?",
+              description: "All installations are performed at our dust-controlled Huntington Beach shop located at 16072 Malaga Ln to guarantee clean, flawless, bubble-free results."
             },
             {
               title: "Can I walk in for a quote or tint installation?",
-              description: "We operate strictly by appointment only so every vehicle receives dedicated studio time and complete precision care. We do not accept walk-ins."
+              description: "We operate strictly by appointment only so every vehicle receives dedicated studio time and complete care. We do not accept walk-ins."
             },
             {
               title: "What is the legal window tint limit in California?",
@@ -231,7 +186,7 @@ export default function HomePage() {
             },
             {
               title: "How do I schedule an appointment for my vehicle?",
-              description: "Use our online Quote Calculator & Booking tool above, or email us at octint.us@gmail.com. All service visits require advance appointment confirmation."
+              description: "Use our online Quote Calculator & Booking tool above, or email us at octint.US@Gmail.com. All service visits require advance appointment confirmation."
             }
           ]}
         />
