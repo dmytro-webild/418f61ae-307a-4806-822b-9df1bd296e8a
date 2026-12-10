@@ -51,7 +51,7 @@ export default function HomePage() {
             {
               title: "3M Ceramic IR Tint",
               description: "Maximum infrared heat rejection with zero signal interference for peak cabin comfort.",
-              imageSrc: "https://img.b2bpic.net/free-photo/female-mechanic-giving-car-key-her-customer-auto-repair-shop_637285-7750.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/female-mechanic-giving-car-key-her-customer-auto-repair-shop_637285-7750.jpg?_wi=1",
               imageAlt: "2027 BMW M3 Competition",
               button: {
                 text: "Get My Quote",
@@ -132,7 +132,7 @@ export default function HomePage() {
           items={[
             {
               title: "3M Ceramic IR 2027 M3 Competition",
-              imageSrc: "https://img.b2bpic.net/free-photo/female-mechanic-giving-car-key-her-customer-auto-repair-shop_637285-7750.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/female-mechanic-giving-car-key-her-customer-auto-repair-shop_637285-7750.jpg?_wi=2",
               imageAlt: "2027 BMW M3 Competition"
             },
             {
